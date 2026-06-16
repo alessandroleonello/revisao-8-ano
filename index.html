@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemática 8º Ano — Revisão</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #22263a;
+    --border: #2e3350;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --green: #43e97b;
+    --yellow: #f9ca24;
+    --red: #ff5252;
+    --text: #e8eaf6;
+    --muted: #8b92b8;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1a1d27 0%, #12142a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  header h1 { font-size: 18px; font-weight: 700; }
+  header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .progress-bar-wrap {
+    margin-left: auto;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .progress-bar {
+    width: 160px; height: 8px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 99px;
+    transition: width 0.4s;
+    width: 0%;
+  }
+  .progress-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  /* LAYOUT */
+  .container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 65px);
+  }
+
+  /* SIDEBAR */
+  aside {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    position: sticky;
+    top: 65px;
+    height: calc(100vh - 65px);
+    overflow-y: auto;
+  }
+  .sidebar-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 0 20px 12px;
+  }
+  .q-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border: none;
+    background: none;
+    color: var(--text);
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    font-size: 13px;
+  }
+  .q-btn:hover { background: var(--surface2); }
+  .q-btn.active { background: rgba(108,99,255,0.15); color: var(--accent); }
+  .q-btn.done .q-num { background: var(--green); color: #0f1117; }
+  .q-num {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .q-info { line-height: 1.3; }
+  .q-topic { font-size: 11px; color: var(--muted); }
+
+  /* MAIN */
+  main { padding: 32px; overflow-y: auto; }
+
+  /* QUESTION CARD */
+  .q-card { display: none; animation: fadeIn 0.3s; }
+  .q-card.visible { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity:1; transform:none; } }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .q-badge {
+    background: linear-gradient(135deg, var(--accent), #9b59b6);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .q-title { font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .q-enunciado {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .q-enunciado strong { color: var(--yellow); }
+  .math {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--surface2);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .math-block {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 14px 20px;
+    border-radius: 10px;
+    margin: 12px 0;
+    font-size: 15px;
+    color: var(--accent);
+    text-align: center;
+  }
+
+  /* OPTIONS */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .opt-btn {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(108,99,255,0.1); }
+  .opt-btn.correct { border-color: var(--green); background: rgba(67,233,123,0.1); color: var(--green); }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(255,82,82,0.1); color: var(--red); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-letter {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #0f1117; }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  /* FEEDBACK */
+  .feedback { display: none; margin-bottom: 24px; }
+  .feedback.show { display: block; }
+  .feedback-box {
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    border: 1px solid;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .feedback-box.correct-fb { border-color: var(--green); background: rgba(67,233,123,0.07); }
+  .feedback-box.wrong-fb { border-color: var(--red); background: rgba(255,82,82,0.07); }
+  .fb-title { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .correct-fb .fb-title { color: var(--green); }
+  .wrong-fb .fb-title { color: var(--red); }
+
+  /* STEPS */
+  .steps-section { margin-bottom: 28px; }
+  .steps-toggle {
+    background: none;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 99px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    margin-bottom: 16px;
+  }
+  .steps-toggle:hover { background: rgba(108,99,255,0.15); }
+  .steps-content { display: none; }
+  .steps-content.open { display: block; }
+
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 36px;
+    bottom: -16px;
+    width: 2px;
+    background: var(--border);
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #9b59b6);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .step-body {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .step-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .highlight { color: var(--yellow); font-weight: 600; }
+  .calc { color: var(--green); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+  /* NAV BUTTONS */
+  .nav-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .nav-btn {
+    padding: 12px 24px;
+    border-radius: 99px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #9b59b6);
+    color: #fff;
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { color: var(--text); border-color: var(--muted); }
+
+  /* SCORE */
+  #score-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+  #score-screen.show { display: block; }
+  .score-circle {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--green));
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 36px;
+    font-weight: 700;
+  }
+  .score-circle span { font-size: 13px; font-weight: 400; opacity: 0.8; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .container { grid-template-columns: 1fr; }
+    aside { display: none; }
+    .options-grid { grid-template-columns: 1fr; }
+    main { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">📐</div>
+  <div>
+    <h1>Matemática 8º Ano</h1>
+    <p>2º Bimestre</p>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+    <span class="progress-label" id="progLabel">0/15</span>
+  </div>
+</header>
+
+<div class="container">
+  <aside>
+    <div class="sidebar-title">Questões</div>
+    <div id="sidebar"></div>
+  </aside>
+
+  <main id="mainArea">
+    <div id="questionsWrap"></div>
+    <div id="score-screen">
+      <div class="score-circle" id="scoreCircle">0<span>pts</span></div>
+      <h2 style="font-size:24px;margin-bottom:12px;">Gabarito completo!</h2>
+      <p style="color:var(--muted);margin-bottom:28px;">Confira quantas você acertou e revise os passos das que errou.</p>
+      <button class="nav-btn btn-primary" onclick="restart()">🔄 Recomeçar</button>
+    </div>
+  </main>
+</div>
+
+<script>
+const questions = [
+  // Q1
+  {
+    num: 1,
+    topic: "Expressões Algébricas",
+    title: "Cerca de um parque retangular",
+    enunciado: `Uma prefeitura vai instalar uma grade ao redor de um parque retangular. As dimensões foram representadas por expressões algébricas:<br><br>
+    • Comprimento: <span class="math">x + 8</span> metros<br>
+    • Largura: <span class="math">x + 3</span> metros<br><br>
+    Qual expressão representa o <strong>comprimento total da grade</strong> necessária para contornar o parque?`,
+    options: ["2x + 11", "4x + 22", "2x + 22", "4x + 11"],
+    correct: 1,
+    steps: [
+      { label: "Entender o problema", body: "A grade precisa contornar todo o parque — isso é o <span class='highlight'>perímetro</span> do retângulo." },
+      { label: "Fórmula do perímetro", body: "P = <span class='calc'>2 × comprimento + 2 × largura</span><br>P = 2(x + 8) + 2(x + 3)" },
+      { label: "Distribuir a multiplicação", body: "<span class='calc'>P = 2x + 16 + 2x + 6</span>" },
+      { label: "Juntar os termos semelhantes", body: "<span class='calc'>P = 4x + 22</span><br><br>✅ Resposta: <span class='highlight'>4x + 22</span>" }
+    ]
+  },
+  // Q2
+  {
+    num: 2,
+    topic: "Expressões Algébricas",
+    title: "Custo de produção de camisetas",
+    enunciado: `Uma confecção calcula o custo de um lote de camisetas pela expressão:<br>
+    <div class="math-block">C = 3x² − 2y + 4</div>
+    em que <strong>x</strong> = quantidade de tecidos e <strong>y</strong> = quantidade de botões.<br><br>
+    Em um lote com <strong>2 tecidos</strong> e <strong>5 botões</strong>, qual é o valor da expressão?`,
+    options: ["2", "6", "8", "10"],
+    correct: 1,
+    steps: [
+      { label: "Identificar os valores", body: "<span class='highlight'>x = 2</span> (tecidos) e <span class='highlight'>y = 5</span> (botões)" },
+      { label: "Substituir", body: "<span class='calc'>C = 3(2)² − 2(5) + 4</span>" },
+      { label: "Calcular a potência primeiro", body: "<span class='calc'>C = 3 × 4 − 10 + 4 = 12 − 10 + 4</span>" },
+      { label: "Resultado", body: "<span class='calc'>C = 6</span><br><br>✅ Resposta: <span class='highlight'>6</span>" }
+    ]
+  },
+  // Q3
+  {
+    num: 3,
+    topic: "Expressões Algébricas",
+    title: "Mistura de ingredientes na culinária",
+    enunciado: `Em uma aula de culinária, a quantidade de tempero (em gramas) é calculada por:<br>
+    <div class="math-block">T = ²⁄₃x − ¼y + 1</div>
+    onde <strong>x</strong> = gramas de sal e <strong>y</strong> = gramas de pimenta.<br><br>
+    Foram usados <strong>6 g de sal</strong> e <strong>4 g de pimenta</strong>. Qual é a quantidade de tempero?`,
+    options: ["2 g", "3 g", "4 g", "5 g"],
+    correct: 2,
+    steps: [
+      { label: "Identificar os valores", body: "<span class='highlight'>x = 6</span> e <span class='highlight'>y = 4</span>" },
+      { label: "Substituir", body: "<span class='calc'>T = ²⁄₃ × 6 − ¼ × 4 + 1</span>" },
+      { label: "Calcular as frações", body: "<span class='calc'>T = 4 − 1 + 1</span>" },
+      { label: "Resultado", body: "<span class='calc'>T = 4</span><br><br>⚠️ Lembre: 2/3 × 6 = 4 e 1/4 × 4 = 1.<br>✅ Resposta: <span class='highlight'>4 g</span>" }
+    ]
+  },
+  // Q4
+  {
+    num: 4,
+    topic: "Expressões Algébricas",
+    title: "Conta de energia elétrica",
+    enunciado: `Uma distribuidora cobra taxa fixa de R$ 12,00 mais R$ 0,80 por kWh consumido:<br>
+    <div class="math-block">V = 0,8x + 12</div>
+    onde <strong>x</strong> é a quantidade de kWh consumidos.<br><br>
+    Qual o valor da conta de uma residência que consumiu <strong>30 kWh</strong>?`,
+    options: ["R$ 24,00", "R$ 30,00", "R$ 36,00", "R$ 42,00"],
+    correct: 2,
+    steps: [
+      { label: "Identificar x", body: "<span class='highlight'>x = 30 kWh</span>" },
+      { label: "Substituir", body: "<span class='calc'>V = 0,8 × 30 + 12</span>" },
+      { label: "Calcular", body: "<span class='calc'>V = 24 + 12</span>" },
+      { label: "Resultado", body: "<span class='calc'>V = 36</span><br><br>✅ Resposta: <span class='highlight'>R$ 36,00</span>" }
+    ]
+  },
+  // Q5
+  {
+    num: 5,
+    topic: "Expressões Algébricas",
+    title: "Custo de serviço em oficina mecânica",
+    enunciado: `Uma oficina calcula o valor do serviço pela expressão:<br>
+    <div class="math-block">S = 4x + 3y</div>
+    onde <strong>x</strong> = custo das peças (R$) e <strong>y</strong> = horas de mão de obra.<br><br>
+    Em um reparo com peças de <strong>R$ 200,00</strong> e <strong>3 horas</strong> trabalhadas, qual foi o custo total?`,
+    options: ["R$ 620,00", "R$ 700,00", "R$ 809,00", "R$ 1.400,00"],
+    correct: 2,
+    steps: [
+      { label: "Identificar os valores", body: "<span class='highlight'>x = 200</span> e <span class='highlight'>y = 3</span>" },
+      { label: "Substituir", body: "<span class='calc'>S = 4 × 200 + 3 × 3</span>" },
+      { label: "Calcular", body: "<span class='calc'>S = 800 + 9</span>" },
+      { label: "Resultado", body: "<span class='calc'>S = 809</span><br><br>✅ Resposta: <span class='highlight'>R$ 809,00</span>" }
+    ]
+  },
+  // Q6
+  {
+    num: 6,
+    topic: "Expressões Algébricas",
+    title: "Nível de experiência em aplicativo de idiomas",
+    enunciado: `Um app de idiomas calcula a experiência do usuário por:<br>
+    <div class="math-block">E = 3x² + 2y</div>
+    onde <strong>x</strong> = lições concluídas e <strong>y</strong> = dias consecutivos de estudo.<br><br>
+    Um usuário completou <strong>2 lições</strong> e estudou <strong>5 dias seguidos</strong>. Qual é seu nível de experiência?`,
+    options: ["18", "20", "22", "30"],
+    correct: 2,
+    steps: [
+      { label: "Identificar os valores", body: "<span class='highlight'>x = 2</span> e <span class='highlight'>y = 5</span>" },
+      { label: "Substituir", body: "<span class='calc'>E = 3 × (2)² + 2 × 5</span>" },
+      { label: "Potência primeiro", body: "<span class='calc'>E = 3 × 4 + 10 = 12 + 10</span>" },
+      { label: "Resultado", body: "<span class='calc'>E = 22</span><br><br>✅ Resposta: <span class='highlight'>22</span>" }
+    ]
+  },
+  // Q7
+  {
+    num: 7,
+    topic: "Expressões Algébricas",
+    title: "Custo de etiquetas personalizadas",
+    enunciado: `Uma empresa calcula o custo de produção de etiquetas pela expressão:<br>
+    <div class="math-block">C = 2(3x + 5)</div>
+    onde <strong>x</strong> = número de dezenas de etiquetas.<br><br>
+    Qual o custo para produzir <strong>40 etiquetas</strong>?`,
+    options: ["22", "34", "46", "58"],
+    correct: 1,
+    steps: [
+      { label: "Converter para dezenas", body: "40 etiquetas = <span class='highlight'>x = 4</span> dezenas" },
+      { label: "Substituir", body: "<span class='calc'>C = 2 × (3 × 4 + 5)</span>" },
+      { label: "Resolver o parênteses", body: "<span class='calc'>C = 2 × (12 + 5) = 2 × 17</span>" },
+      { label: "Resultado", body: "<span class='calc'>C = 34</span><br><br>⚠️ Atenção: 40 etiquetas = 4 dezenas!<br>✅ Resposta: <span class='highlight'>34</span>" }
+    ]
+  },
+  // Q8
+  {
+    num: 8,
+    topic: "Expressões Algébricas",
+    title: "Contorno de uma piscina triangular",
+    enunciado: `O contorno de uma piscina triangular tem os lados representados por:<br>
+    <span class="math">2x + 1</span>, <span class="math">x + 4</span> e <span class="math">3x − 2</span> metros.<br><br>
+    Se <strong>x = 3</strong>, qual é o comprimento total do contorno?`,
+    options: ["19 m", "21 m", "23 m", "25 m"],
+    correct: 1,
+    steps: [
+      { label: "Somar os lados", body: "<span class='calc'>(2x+1) + (x+4) + (3x−2) = 6x + 3</span>" },
+      { label: "Substituir x = 3", body: "<span class='calc'>6(3) + 3 = 18 + 3</span>" },
+      { label: "Resultado", body: "<span class='calc'>= 21</span><br><br>✅ Resposta: <span class='highlight'>21 m</span>" }
+    ]
+  },
+  // Q9
+  {
+    num: 9,
+    topic: "Equação da Reta",
+    title: "Equação da reta por dois pontos",
+    enunciado: `Em um plano cartesiano, uma reta passa pelos pontos <span class="math">A(0, 3)</span> e <span class="math">B(2, 7)</span>.<br><br>
+    Qual equação representa corretamente essa reta?`,
+    options: ["y = 2x + 3", "y = x + 3", "y = 2x − 3", "y = 3x + 1"],
+    correct: 0,
+    steps: [
+      { label: "Identificar os pontos", body: "A: <span class='highlight'>(0, 3)</span> → quando x=0, y=3<br>B: <span class='highlight'>(2, 7)</span> → quando x=2, y=7" },
+      { label: "Calcular o coeficiente angular (m)", body: "<span class='calc'>m = (7−3)/(2−0) = 4/2 = 2</span>" },
+      { label: "Identificar o coeficiente linear (b)", body: "Como x=0 → y=3, então <span class='highlight'>b = 3</span>" },
+      { label: "Equação", body: "<span class='calc'>y = 2x + 3</span><br><br>✅ Resposta: <span class='highlight'>y = 2x + 3</span>" }
+    ]
+  },
+  // Q10
+  {
+    num: 10,
+    topic: "Equação de 1º Grau",
+    title: "Peso da mochila e dos livros",
+    enunciado: `Uma mochila pesa <strong>2 kg a mais</strong> do que os livros que ela carrega. Juntos (mochila + livros) pesam <strong>14 kg</strong>.<br><br>
+    Qual é o peso dos livros?`,
+    options: ["4 kg", "6 kg", "8 kg", "10 kg"],
+    correct: 1,
+    steps: [
+      { label: "Montar a equação", body: "Seja <span class='highlight'>p</span> = peso dos livros.<br>Mochila = p + 2.<br>Juntos: <span class='calc'>p + (p + 2) = 14</span>" },
+      { label: "Simplificar", body: "<span class='calc'>2p + 2 = 14</span>" },
+      { label: "Isolar p", body: "<span class='calc'>2p = 12 → p = 6</span>" },
+      { label: "Verificar", body: "Livros = 6 kg, mochila = 8 kg. Total: 6+8=14 ✅<br><br>✅ Resposta: <span class='highlight'>6 kg</span>" }
+    ]
+  },
+  // Q11
+  {
+    num: 11,
+    topic: "Equação de 1º Grau",
+    title: "Pontos em dois tempos de jogo",
+    enunciado: `Um jogador marcou pontos em dois tempos de uma partida. No segundo tempo, ele marcou o <strong>quádruplo</strong> do que marcou no primeiro. No total, fez <strong>20 pontos</strong>.<br><br>
+    Quantos pontos ele marcou no <strong>primeiro tempo</strong>?`,
+    options: ["2", "3", "4", "5"],
+    correct: 2,
+    steps: [
+      { label: "Montar a equação", body: "Seja <span class='highlight'>x</span> = pontos no 1º tempo.<br>2º tempo: <span class='highlight'>4x</span><br><span class='calc'>x + 4x = 20</span>" },
+      { label: "Simplificar", body: "<span class='calc'>5x = 20</span>" },
+      { label: "Resolver", body: "<span class='calc'>x = 4</span>" },
+      { label: "Verificar", body: "1º tempo: 4, 2º tempo: 16. Total: 20 ✅<br><br>✅ Resposta: <span class='highlight'>4 pontos</span>" }
+    ]
+  },
+  // Q12
+  {
+    num: 12,
+    topic: "Equação de 1º Grau",
+    title: "Ingressos comprados para o show",
+    enunciado: `Um grupo de amigos comprou ingressos para um show. Cada ingresso custa <strong>R$ 45,00</strong> e eles pagaram <strong>R$ 270,00</strong> no total.<br><br>
+    Quantos ingressos foram comprados?`,
+    options: ["4", "5", "6", "7"],
+    correct: 2,
+    steps: [
+      { label: "Montar a equação", body: "Seja <span class='highlight'>n</span> = número de ingressos.<br><span class='calc'>45n = 270</span>" },
+      { label: "Resolver", body: "<span class='calc'>n = 270 ÷ 45 = 6</span>" },
+      { label: "Verificar", body: "6 × R$45 = R$270 ✅<br><br>✅ Resposta: <span class='highlight'>6 ingressos</span>" }
+    ]
+  },
+  // Q13
+  {
+    num: 13,
+    topic: "Sistema de Equações",
+    title: "Quando dois planos de academia se igualam",
+    enunciado: `Duas academias oferecem planos mensais:<br><br>
+    • <strong>Academia A:</strong> R$ 80,00 fixo + R$ 5,00 por aula avulsa<br>
+    • <strong>Academia B:</strong> R$ 20,00 fixo + R$ 15,00 por aula avulsa<br><br>
+    A partir de quantas aulas avulsas os dois planos terão o <strong>mesmo custo</strong>?`,
+    options: ["4 aulas", "5 aulas", "6 aulas", "7 aulas"],
+    correct: 2,
+    steps: [
+      { label: "Escrever os planos", body: "A: <span class='calc'>80 + 5x</span><br>B: <span class='calc'>20 + 15x</span>" },
+      { label: "Igualar", body: "<span class='calc'>80 + 5x = 20 + 15x</span>" },
+      { label: "Isolar x", body: "<span class='calc'>60 = 10x → x = 6</span>" },
+      { label: "Verificar", body: "A = 80+30 = 110 | B = 20+90 = 110 ✅<br><br>✅ Resposta: <span class='highlight'>6 aulas</span>" }
+    ]
+  },
+  // Q14
+  {
+    num: 14,
+    topic: "Equação da Reta / Gráfico",
+    title: "Gráfico da temperatura ao longo do dia",
+    enunciado: `A temperatura (y, em °C) de uma cidade ao longo das horas da manhã (x) segue a equação:<br>
+    <div class="math-block">y = 2x + 10, sendo x ≥ 0</div>
+    Qual das opções descreve corretamente o gráfico dessa equação?<br><br>
+    <em>Dica: calcule y quando x=0 e quando x=3.</em>`,
+    options: [
+      "Reta decrescente saindo de (0, 10) passando por (3, 4)",
+      "Reta crescente saindo de (0, 2) passando por (3, 8)",
+      "Reta crescente saindo de (0, 10) passando por (3, 16)",
+      "Reta crescente saindo de (0, 5) passando por (3, 11)"
+    ],
+    correct: 2,
+    steps: [
+      { label: "Analisar a equação", body: "<span class='calc'>y = 2x + 10</span><br>Coeficiente angular = 2 → reta <span class='highlight'>crescente</span><br>Coeficiente linear = 10 → cruza o eixo y em y=10" },
+      { label: "Calcular os pontos", body: "x=0 → y = <span class='highlight'>10</span> → ponto (0, 10)<br>x=3 → y = 2×3+10 = <span class='highlight'>16</span> → ponto (3, 16)" },
+      { label: "Identificar o gráfico", body: "Reta <span class='highlight'>crescente</span> que sai de (0, 10) e passa por (3, 16)." },
+      { label: "Conclusão", body: "✅ Resposta: <span class='highlight'>Opção C</span> — reta crescente de (0,10) a (3,16)." }
+    ]
+  },
+  // Q15
+  {
+    num: 15,
+    topic: "Sistema de Equações",
+    title: "Frutas compradas na feira",
+    enunciado: `Em uma feira, maçãs custam <strong>R$ 4,00</strong> e laranjas custam <strong>R$ 2,00</strong> cada. Uma cliente comprou um <strong>total de 8 frutas</strong> e gastou <strong>R$ 20,00</strong>.<br><br>
+    Qual par (x, y) representa corretamente a quantidade de <strong>maçãs e laranjas</strong> compradas?`,
+    options: ["(1, 8)", "(2, 6)", "(3, 4)", "(5, 0)"],
+    correct: 1,
+    steps: [
+      { label: "Montar o sistema", body: "Valor: <span class='calc'>4x + 2y = 20</span><br>Quantidade: <span class='calc'>x + y = 8</span>" },
+      { label: "Testar opção B: (2, 6)", body: "Valor: <span class='calc'>4(2) + 2(6) = 20 ✅</span><br>Quantidade: <span class='calc'>2 + 6 = 8 ✅</span>" },
+      { label: "Verificar as demais", body: "A (1,8): 1+8 = 9 frutas ❌<br>C (3,4): 3+4 = 7 frutas ❌<br>D (5,0): 5+0 = 5 frutas ❌" },
+      { label: "Conclusão", body: "✅ Resposta: <span class='highlight'>(2, 6)</span> — 2 maçãs e 6 laranjas." }
+    ]
+  }
+];
+
+let answered = new Set();
+let scores = {};
+
+function buildUI() {
+  const sidebar = document.getElementById('sidebar');
+  const wrap = document.getElementById('questionsWrap');
+
+  questions.forEach((q, i) => {
+    // Sidebar button
+    const btn = document.createElement('button');
+    btn.className = 'q-btn';
+    btn.id = `sbtn-${i}`;
+    btn.innerHTML = `<div class="q-num">${q.num}</div><div class="q-info"><div>${q.title}</div><div class="q-topic">${q.topic}</div></div>`;
+    btn.onclick = () => showQuestion(i);
+    sidebar.appendChild(btn);
+
+    // Question card
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `qcard-${i}`;
+
+    const optsHtml = q.options.map((opt, oi) => {
+      const letters = ['A','B','C','D'];
+      return `<button class="opt-btn" id="opt-${i}-${oi}" onclick="answer(${i},${oi})">
+        <div class="opt-letter">${letters[oi]}</div>
+        <span>${opt}</span>
+      </button>`;
+    }).join('');
+
+    const stepsHtml = q.steps.map((s, si) => `
+      <div class="step">
+        <div class="step-num">${si+1}</div>
+        <div class="step-body">
+          <div class="step-label">${s.label}</div>
+          <div>${s.body}</div>
+        </div>
+      </div>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-badge">Questão ${q.num}</div>
+        <div class="q-title">${q.title}</div>
+      </div>
+      <div class="q-enunciado">${q.enunciado}</div>
+      <div class="options-grid">${optsHtml}</div>
+      <div class="feedback" id="fb-${i}">
+        <div class="feedback-box" id="fb-box-${i}">
+          <div class="fb-title" id="fb-title-${i}"></div>
+          <div id="fb-msg-${i}"></div>
+        </div>
+      </div>
+      <div class="steps-section">
+        <button class="steps-toggle" onclick="toggleSteps(${i})" id="steps-toggle-${i}">
+          📖 Ver resolução passo a passo
+        </button>
+        <div class="steps-content" id="steps-${i}">
+          ${stepsHtml}
+        </div>
+      </div>
+      <div class="nav-row">
+        ${i > 0 ? `<button class="nav-btn btn-secondary" onclick="showQuestion(${i-1})">← Anterior</button>` : ''}
+        ${i < questions.length-1 ? `<button class="nav-btn btn-primary" onclick="showQuestion(${i+1})">Próxima →</button>` : `<button class="nav-btn btn-primary" onclick="showScore()">Ver resultado 🎉</button>`}
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+
+  showQuestion(0);
+}
+
+function showQuestion(idx) {
+  document.querySelectorAll('.q-card').forEach(c => c.classList.remove('visible'));
+  document.querySelectorAll('.q-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`qcard-${idx}`).classList.add('visible');
+  document.getElementById(`sbtn-${idx}`).classList.add('active');
+  document.getElementById('score-screen').classList.remove('show');
+  document.getElementById('questionsWrap').style.display = 'block';
+  document.getElementById(`sbtn-${idx}`).scrollIntoView({block:'nearest'});
+}
+
+function answer(qIdx, optIdx) {
+  if (answered.has(qIdx)) return;
+  answered.add(qIdx);
+  scores[qIdx] = (optIdx === questions[qIdx].correct);
+
+  const q = questions[qIdx];
+  const opts = document.querySelectorAll(`[id^="opt-${qIdx}-"]`);
+  opts.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add('correct');
+    else if (i === optIdx && optIdx !== q.correct) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById(`fb-${qIdx}`);
+  const fbBox = document.getElementById(`fb-box-${qIdx}`);
+  const fbTitle = document.getElementById(`fb-title-${qIdx}`);
+  const fbMsg = document.getElementById(`fb-msg-${qIdx}`);
+
+  fb.classList.add('show');
+  if (optIdx === q.correct) {
+    fbBox.className = 'feedback-box correct-fb';
+    fbTitle.textContent = '🎉 Correto!';
+    fbMsg.textContent = 'Muito bem! Você acertou. Veja a resolução abaixo para entender cada passo.';
+  } else {
+    fbBox.className = 'feedback-box wrong-fb';
+    fbTitle.textContent = '❌ Não foi dessa vez...';
+    fbMsg.innerHTML = `A resposta correta é a opção <strong>${['A','B','C','D'][q.correct]}: ${q.options[q.correct]}</strong>. Veja a resolução passo a passo abaixo!`;
+    // Auto-open steps on wrong answer
+    document.getElementById(`steps-${qIdx}`).classList.add('open');
+    document.getElementById(`steps-toggle-${qIdx}`).textContent = '📖 Fechar resolução';
+  }
+
+  // Update sidebar
+  const sbtn = document.getElementById(`sbtn-${qIdx}`);
+  sbtn.classList.add('done');
+  sbtn.querySelector('.q-num').textContent = scores[qIdx] ? '✓' : '✗';
+
+  updateProgress();
+}
+
+function toggleSteps(idx) {
+  const el = document.getElementById(`steps-${idx}`);
+  const btn = document.getElementById(`steps-toggle-${idx}`);
+  el.classList.toggle('open');
+  btn.textContent = el.classList.contains('open') ? '📖 Fechar resolução' : '📖 Ver resolução passo a passo';
+}
+
+function updateProgress() {
+  const total = questions.length;
+  const done = answered.size;
+  const pct = (done / total) * 100;
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progLabel').textContent = `${done}/${total}`;
+}
+
+function showScore() {
+  const correct = Object.values(scores).filter(Boolean).length;
+  document.querySelectorAll('.q-card').forEach(c => c.classList.remove('visible'));
+  const ss = document.getElementById('score-screen');
+  ss.classList.add('show');
+  document.getElementById('questionsWrap').style.display = 'none';
+  const circle = document.getElementById('scoreCircle');
+  circle.innerHTML = `${correct}<span>de ${questions.length}</span>`;
+  const pct = Math.round((correct/questions.length)*100);
+  circle.style.background = pct >= 70 
+    ? 'linear-gradient(135deg, #43e97b, #38f9d7)'
+    : pct >= 50 
+    ? 'linear-gradient(135deg, #f9ca24, #f0932b)'
+    : 'linear-gradient(135deg, #ff5252, #ff6584)';
+}
+
+function restart() {
+  answered.clear();
+  scores = {};
+  document.getElementById('score-screen').classList.remove('show');
+  document.getElementById('questionsWrap').style.display = 'block';
+  document.querySelectorAll('.opt-btn').forEach(b => {
+    b.disabled = false;
+    b.classList.remove('correct','wrong');
+  });
+  document.querySelectorAll('.feedback').forEach(f => f.classList.remove('show'));
+  document.querySelectorAll('.steps-content').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.steps-toggle').forEach(b => b.textContent = '📖 Ver resolução passo a passo');
+  document.querySelectorAll('.q-btn').forEach(b => {
+    b.classList.remove('done');
+    const num = b.querySelector('.q-num');
+    num.textContent = num.closest('.q-btn').id.replace('sbtn-','').replace(/\D/,'');
+  });
+  // Restore sidebar numbers
+  questions.forEach((q,i) => {
+    document.querySelector(`#sbtn-${i} .q-num`).textContent = q.num;
+  });
+  updateProgress();
+  showQuestion(0);
+}
+
+buildUI();
+</script>
+</body>
+</html>
